@@ -151,7 +151,7 @@ export class GameEngine {
 
     this.vehicleMgr.populateRegionVehicles(region.spawn, region.boatSpawn, this.streamer.getRoads());
     this.npcMgr.clear();
-    this.npcMgr.spawnCivilians(this.streamer.getRoads(), this.saveState.settings.quality === 'low' ? 14 : 26);
+    this.npcMgr.spawnCivilians(this.streamer.getRoads(), 32);
     this.missionSys.loadForRegion(region.id, this.missionsData);
 
     this.renderer.setTimeOfDay(this.saveState.timeOfDay);

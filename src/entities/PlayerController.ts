@@ -56,7 +56,7 @@ export class PlayerController {
   private loadRiggedModel(): void {
     const loader = new GLTFLoader();
     loader.load(
-      './assets/models/character_rigged.glb',
+      './models/character_rigged.glb',
       (gltf) => {
         const model = gltf.scene;
         model.traverse((obj) => {

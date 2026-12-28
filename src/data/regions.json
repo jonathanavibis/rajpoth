@@ -15,7 +15,7 @@
     "biome": "sundarbans",
     "highwayLinks": ["dhaka", "jashore", "barishal"],
     "landmarks": [
-      { "id": "shibbari", "name": "Shibbari Mor", "nameBn": "শিববাড়ি মোড়", "x": 0, "z": 0, "type": "monument" },
+      { "id": "shibbari", "name": "Shibbari Mor", "nameBn": "শিববাড়ি মোড়", "x": 0, "z": -96, "type": "monument" },
       { "id": "sonadanga", "name": "Sonadanga Bus Stand", "nameBn": "সোনাডাঙ্গা", "x": -115, "z": -12, "type": "market" },
       { "id": "new-market", "name": "New Market", "nameBn": "নিউ মার্কেট", "x": -28, "z": -55, "type": "market" },
       { "id": "moylapota", "name": "Moylapota Mor", "nameBn": "ময়লাপোতা মোড়", "x": 8, "z": 58, "type": "monument" },

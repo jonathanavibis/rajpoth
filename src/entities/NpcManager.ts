@@ -7,6 +7,7 @@ export interface NpcActor {
   id: string;
   role: 'civilian' | 'gang' | 'police';
   mesh: THREE.Group;
+  mixer: THREE.AnimationMixer | null;
   x: number;
   z: number;
   heading: number;
@@ -17,12 +18,15 @@ export interface NpcActor {
   targetZ: number;
   shootCooldown: number;
   alive: boolean;
+  onFootpath: boolean;
+  footpathDir: 1 | -1;
 }
 
 export class NpcManager {
   npcs: NpcActor[] = [];
   private idCounter = 0;
   private npcGltfTemplate: THREE.Object3D | null = null;
+  private npcAnimations: THREE.AnimationClip[] = [];
 
   constructor(private scene: THREE.Scene) {
     this.loadNpcGltf();
@@ -31,7 +35,7 @@ export class NpcManager {
   private loadNpcGltf(): void {
     const loader = new GLTFLoader();
     loader.load(
-      './assets/models/character_npc.glb',
+      './models/character_npc.glb',
       (gltf) => {
         const model = gltf.scene;
         model.traverse((obj) => {
@@ -41,13 +45,14 @@ export class NpcManager {
           }
         });
         this.npcGltfTemplate = model;
+        this.npcAnimations = gltf.animations;
         for (const n of this.npcs) {
           this.replaceNpcMeshWithGltf(n);
         }
       },
       undefined,
-      () => {
-        // Keep fallback procedural mesh if GLTF fails
+      (err) => {
+        console.error('Failed to load ./models/character_npc.glb:', err);
       }
     );
   }
@@ -56,16 +61,40 @@ export class NpcManager {
     if (!this.npcGltfTemplate) return;
     const cloned = SkeletonUtils.clone(this.npcGltfTemplate);
     cloned.scale.setScalar(1.0);
-    const tint = actor.role === 'police' ? '#1d4ed8' : actor.role === 'gang' ? '#991b1b' : '#cbd5e1';
+
+    const palette = ['#2563eb', '#0f766e', '#b45309', '#be185d', '#475569', '#065f46', '#7c2d12', '#1e40af'];
+    const idx = Number(actor.id.split('_')[1]) || 0;
+    const tint = actor.role === 'police' ? '#1d4ed8' : actor.role === 'gang' ? '#991b1b' : palette[idx % palette.length];
+
     cloned.traverse((obj) => {
       if ((obj as THREE.Mesh).isMesh) {
-        const mat = ((obj as THREE.Mesh).material as THREE.MeshStandardMaterial).clone();
-        mat.color.set(tint);
+        const srcMat = (obj as THREE.Mesh).material as THREE.MeshStandardMaterial;
+        const mat = srcMat.clone();
+        if (obj.name.toLowerCase().includes('joint')) {
+          mat.color.set('#b87c4f');
+        } else {
+          mat.color.set(tint);
+        }
         (obj as THREE.Mesh).material = mat;
       }
     });
+
     actor.mesh.clear();
     actor.mesh.add(cloned);
+
+    // Attach AnimationMixer and play Walk clip
+    if (this.npcAnimations.length > 0) {
+      const mixer = new THREE.AnimationMixer(cloned);
+      const walkClip =
+        this.npcAnimations.find((c) => c.name.toLowerCase().includes('walk')) ||
+        this.npcAnimations.find((c) => c.name.toLowerCase().includes('run')) ||
+        this.npcAnimations[0];
+      const action = mixer.clipAction(walkClip);
+      action.timeScale = 0.85 + Math.random() * 0.35;
+      action.time = Math.random() * walkClip.duration;
+      action.play();
+      actor.mixer = mixer;
+    }
   }
 
   clear(): void {
@@ -75,57 +104,33 @@ export class NpcManager {
     this.npcs = [];
   }
 
-  private createNpcMesh(role: NpcActor['role']): THREE.Group {
+  private createFallbackPlaceholder(): THREE.Group {
     const g = new THREE.Group();
-    const shirtColor =
-      role === 'police'
-        ? '#1d4ed8'
-        : role === 'gang'
-          ? '#991b1b'
-          : ['#f59e0b', '#0f766e', '#64748b', '#be185d', '#4338ca'][this.idCounter % 5];
-
-    const head = new THREE.Mesh(
-      new THREE.BoxGeometry(0.32, 0.34, 0.32),
-      new THREE.MeshStandardMaterial({ color: '#b97b4c', roughness: 0.75 })
+    // Minimal invisible-friendly placeholder until Xbot.glb finishes loading
+    const marker = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.18, 0.18, 1.7, 6),
+      new THREE.MeshStandardMaterial({ color: '#64748b', transparent: true, opacity: 0.45 })
     );
-    head.position.y = 1.52;
-    const torso = new THREE.Mesh(
-      new THREE.BoxGeometry(0.46, 0.58, 0.24),
-      new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.8 })
-    );
-    torso.position.y = 1.04;
-    torso.castShadow = true;
-
-    const legs = new THREE.Mesh(
-      new THREE.BoxGeometry(0.4, 0.72, 0.22),
-      new THREE.MeshStandardMaterial({ color: role === 'police' ? '#0f172a' : '#27272a', roughness: 0.85 })
-    );
-    legs.position.y = 0.36;
-    legs.castShadow = true;
-
-    g.add(head, torso, legs);
-
-    if (role === 'police') {
-      const cap = new THREE.Mesh(
-        new THREE.BoxGeometry(0.36, 0.12, 0.36),
-        new THREE.MeshStandardMaterial({ color: '#0f172a' })
-      );
-      cap.position.y = 1.72;
-      g.add(cap);
-    }
-
+    marker.position.y = 0.85;
+    g.add(marker);
     return g;
   }
 
-  spawnCivilians(roads: OsmRoad[], count = 26): void {
-    const valid = roads.filter((r) => r.points.length >= 2);
-    if (valid.length === 0) return;
-
-    for (let i = 0; i < count; i++) {
-      const r = valid[(i * 7) % valid.length];
-      const [x, z] = r.points[0];
-      const [tx, tz] = r.points[r.points.length - 1];
-      this.spawnOne('civilian', x + (Math.random() - 0.5) * 3, z + (Math.random() - 0.5) * 3, tx, tz);
+  /**
+   * Spawns 32 animated GLTF NPCs walking up and down both footpaths of the
+   * 200 m Khulna hero street (z = -95..+95, x = ±7.2m) right near spawn.
+   */
+  spawnCivilians(_roads: OsmRoad[], count = 32): void {
+    const targetCount = Math.max(32, count);
+    for (let i = 0; i < targetCount; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const dir: 1 | -1 = i % 4 < 2 ? 1 : -1;
+      const fx = side * (7.2 + (i % 3) * 0.55);
+      const fz = -92 + (i / targetCount) * 184;
+      const actor = this.spawnOne('civilian', fx, fz, fx, dir === 1 ? 96 : -96);
+      actor.onFootpath = true;
+      actor.footpathDir = dir;
+      actor.speed = 1.45 + Math.random() * 0.9;
     }
   }
 
@@ -141,14 +146,12 @@ export class NpcManager {
     const policeCount = this.npcs.filter((n) => n.role === 'police' && n.alive).length;
     if (policeCount >= 4) return;
     const angle = Math.random() * Math.PI * 2;
-    const sx = px + Math.cos(angle) * 36;
-    const sz = pz + Math.sin(angle) * 36;
-    this.spawnOne('police', sx, sz, px, pz);
+    this.spawnOne('police', px + Math.cos(angle) * 32, pz + Math.sin(angle) * 32, px, pz);
   }
 
   private spawnOne(role: NpcActor['role'], x: number, z: number, tx: number, tz: number): NpcActor {
-    const mesh = this.createNpcMesh(role);
-    mesh.position.set(x, 0, z);
+    const mesh = this.createFallbackPlaceholder();
+    mesh.position.set(x, 0.16, z);
     this.scene.add(mesh);
 
     const maxHealth = role === 'civilian' ? 45 : role === 'gang' ? 75 : 90;
@@ -156,18 +159,24 @@ export class NpcManager {
       id: `npc_${this.idCounter++}`,
       role,
       mesh,
+      mixer: null,
       x,
       z,
       heading: 0,
-      speed: role === 'civilian' ? 2.1 : 4.2,
+      speed: role === 'civilian' ? 1.8 : 3.8,
       health: maxHealth,
       maxHealth,
       targetX: tx,
       targetZ: tz,
       shootCooldown: 1 + Math.random(),
-      alive: true
+      alive: true,
+      onFootpath: false,
+      footpathDir: 1
     };
     this.npcs.push(actor);
+    if (this.npcGltfTemplate) {
+      this.replaceNpcMeshWithGltf(actor);
+    }
     return actor;
   }
 
@@ -177,7 +186,7 @@ export class NpcManager {
     if (actor.health <= 0) {
       actor.alive = false;
       actor.mesh.rotation.x = Math.PI / 2;
-      actor.mesh.position.y = 0.25;
+      actor.mesh.position.y = 0.28;
       return true;
     }
     return false;
@@ -195,17 +204,17 @@ export class NpcManager {
 
     for (const n of this.npcs) {
       if (!n.alive) continue;
+      if (n.mixer) n.mixer.update(dt);
 
       if (n.role === 'police' && wantedLevel === 0) {
         n.role = 'civilian';
-        n.speed = 2.1;
+        n.speed = 1.8;
       }
 
       if (n.role === 'gang' || (n.role === 'police' && wantedLevel > 0)) {
         const dx = playerPos.x - n.x;
         const dz = playerPos.z - n.z;
         const dist = Math.hypot(dx, dz);
-
         if (dist < 48) {
           n.heading = Math.atan2(dx, dz);
           if (dist > 9) {
@@ -220,14 +229,18 @@ export class NpcManager {
             }
           }
         }
+      } else if (n.onFootpath) {
+        n.z += n.footpathDir * n.speed * dt;
+        n.heading = n.footpathDir === 1 ? 0 : Math.PI;
+        if (n.z > 96) n.footpathDir = -1;
+        if (n.z < -96) n.footpathDir = 1;
       } else {
-        // Civilian wandering
         const dx = n.targetX - n.x;
         const dz = n.targetZ - n.z;
         const dist = Math.hypot(dx, dz);
         if (dist < 2.5) {
-          n.targetX = n.x + (Math.random() - 0.5) * 70;
-          n.targetZ = n.z + (Math.random() - 0.5) * 70;
+          n.targetX = n.x + (Math.random() - 0.5) * 60;
+          n.targetZ = n.z + (Math.random() - 0.5) * 60;
         } else {
           n.heading = Math.atan2(dx, dz);
           n.x += (dx / dist) * n.speed * dt;
@@ -235,7 +248,7 @@ export class NpcManager {
         }
       }
 
-      n.mesh.position.set(n.x, 0, n.z);
+      n.mesh.position.set(n.x, n.onFootpath ? 0.16 : 0.0, n.z);
       n.mesh.rotation.y = n.heading;
     }
   }

@@ -11,6 +11,7 @@ import {
 } from '../types/game';
 import { createSignboardTexture, MaterialBank } from './ProceduralAssets';
 import { PhysicsWorld } from './PhysicsWorld';
+import { HeroStreetBuilder } from './HeroStreetBuilder';
 
 interface LoadedChunk {
   key: string;
@@ -32,6 +33,7 @@ export class WorldStreamer {
   private signalMats: { red: THREE.MeshBasicMaterial; amber: THREE.MeshBasicMaterial; green: THREE.MeshBasicMaterial } | null = null;
   private signalTimer = 0;
   trafficSignalState: 'green' | 'amber' | 'red' = 'green';
+  private heroStreet: HeroStreetBuilder;
 
   constructor(
     private scene: THREE.Scene,
@@ -44,6 +46,7 @@ export class WorldStreamer {
     this.scene.add(this.groundMesh);
     this.scene.add(this.rootGroup);
     this.scene.add(this.landmarkGroup);
+    this.heroStreet = new HeroStreetBuilder(this.scene, this.materials);
   }
 
   setQuality(quality: GraphicsQuality): void {
@@ -70,6 +73,11 @@ export class WorldStreamer {
     }
 
     this.buildLandmarksAndShops(region, this.regionShops);
+    if (region.id === 'khulna') {
+      this.heroStreet.build();
+    } else {
+      this.heroStreet.group.clear();
+    }
     this.update(region.spawn.x, region.spawn.z);
     return data;
   }
@@ -130,6 +138,8 @@ export class WorldStreamer {
 
   private isProtectedClearZone(x: number, z: number, pad = 13): boolean {
     if (this.currentRegion) {
+      // Keep the 200 m Khulna hero street corridor clear of random overlapping OSM buildings
+      if (this.currentRegion.id === 'khulna' && Math.abs(x) < 26 && Math.abs(z) < 104) return true;
       if (Math.hypot(x - this.currentRegion.spawn.x, z - this.currentRegion.spawn.z) < pad + 5) return true;
       if (Math.hypot(x - this.currentRegion.boatSpawn.x, z - this.currentRegion.boatSpawn.z) < pad + 3) return true;
       for (const lm of this.currentRegion.landmarks) {

@@ -168,7 +168,7 @@ export class VehicleManager {
   private loadSedanGltf(): void {
     const loader = new GLTFLoader();
     loader.load(
-      './assets/models/car_concept.glb',
+      './models/car_concept.glb',
       (gltf) => {
         const model = gltf.scene;
         const box = new THREE.Box3().setFromObject(model);
@@ -268,18 +268,20 @@ export class VehicleManager {
   ): void {
     this.clear();
 
+    // Guaranteed fleet aligned neatly along the 200 m Khulna hero street curb (real CarConcept.glb sedans + local vehicles)
     const starterSpecs: [string, number, number, number][] = [
-      ['cng', spawn.x + 8, spawn.z + 6, 0.3],
-      ['motorcycle', spawn.x - 8, spawn.z + 7, -0.4],
-      ['easy_bike', spawn.x + 14, spawn.z - 8, 1.2],
-      ['rickshaw', spawn.x - 13, spawn.z - 6, 0.8],
-      ['pickup', spawn.x + 22, spawn.z + 12, 0],
-      ['sedan', spawn.x - 20, spawn.z + 14, 1.5],
-      ['bus', spawn.x + 32, spawn.z - 18, -1.5],
-      ['truck', spawn.x - 32, spawn.z - 22, 0.5]
+      ['sedan', -2.8, -8, 0],
+      ['sedan', 2.8, -24, Math.PI],
+      ['sedan', -2.8, 18, 0],
+      ['cng', 2.8, -4, Math.PI],
+      ['motorcycle', -2.6, 4, 0],
+      ['easy_bike', 2.8, 14, Math.PI],
+      ['rickshaw', -2.8, -20, 0],
+      ['pickup', 2.8, 32, Math.PI],
+      ['bus', -2.8, -42, 0]
     ];
     for (const [id, x, z, h] of starterSpecs) {
-      this.spawnVehicle(id, x, 0.25, z, h, false);
+      this.spawnVehicle(id, spawn.x + x, 0.25, spawn.z + z, h, false);
     }
 
     this.spawnVehicle('boat', boatSpawn.x, boatSpawn.y, boatSpawn.z, 0, false);
