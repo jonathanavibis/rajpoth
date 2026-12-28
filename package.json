@@ -1,0 +1,22 @@
+{
+  "name": "rajpoth-streets-of-bangladesh",
+  "version": "1.0.0",
+  "description": "Rajpoth: Streets of Bangladesh — 3D open-world action game in Three.js and Rapier",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "osm:build": "node scripts/build-osm-regions.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

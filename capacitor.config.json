@@ -1,0 +1,13 @@
+{
+  "appId": "com.rajpoth.streetsofbangladesh",
+  "appName": "Rajpoth: Streets of Bangladesh",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0b1116"
+  }
+}

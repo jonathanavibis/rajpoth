@@ -1,0 +1,83 @@
+[
+  {
+    "id": "khulna_arms",
+    "region": "khulna",
+    "type": "weapon",
+    "name": "Rupsha Hardware & Arms",
+    "nameBn": "রূপসা হার্ডওয়্যার ও আর্মস",
+    "x": 52,
+    "z": -38
+  },
+  {
+    "id": "khulna_tea",
+    "region": "khulna",
+    "type": "food",
+    "name": "Mama'r Cha & Singara",
+    "nameBn": "মামার চা ও সিঙ্গারা",
+    "x": -22,
+    "z": 18
+  },
+  {
+    "id": "khulna_garage",
+    "region": "khulna",
+    "type": "garage",
+    "name": "Bhai Bhai CNG & Auto Works",
+    "nameBn": "ভাই ভাই সিএনজি ও অটো ওয়ার্কস",
+    "x": -95,
+    "z": 45
+  },
+  {
+    "id": "khulna_clothing",
+    "region": "khulna",
+    "type": "clothing",
+    "name": "Sundarban Fashion House",
+    "nameBn": "সুন্দরবন ফ্যাশন হাউস",
+    "x": 18,
+    "z": -78
+  },
+  {
+    "id": "khulna_bank",
+    "region": "khulna",
+    "type": "bank",
+    "name": "Padma Trust Bank & Safehouse",
+    "nameBn": "পদ্মা ট্রাস্ট ব্যাংক ও সেফহাউস",
+    "x": -58,
+    "z": -52
+  },
+  {
+    "id": "dhaka_arms",
+    "region": "dhaka",
+    "type": "weapon",
+    "name": "Buriganga Tactical Depot",
+    "nameBn": "বুড়িগঙ্গা ট্যাকটিক্যাল ডিপো",
+    "x": 60,
+    "z": 35
+  },
+  {
+    "id": "dhaka_tea",
+    "region": "dhaka",
+    "type": "food",
+    "name": "Nawabpur Biryani & Cha",
+    "nameBn": "নবাবপুর বিরিয়ানি ও চা",
+    "x": -30,
+    "z": -20
+  },
+  {
+    "id": "dhaka_garage",
+    "region": "dhaka",
+    "type": "garage",
+    "name": "Dholaikhal Motor Works",
+    "nameBn": "ধোলাইখাল মোটর ওয়ার্কস",
+    "x": -90,
+    "z": 65
+  },
+  {
+    "id": "dhaka_bank",
+    "region": "dhaka",
+    "type": "bank",
+    "name": "Metropolis Bank & Safehouse",
+    "nameBn": "মেট্রোপলিস ব্যাংক ও সেফহাউস",
+    "x": 20,
+    "z": -65
+  }
+]

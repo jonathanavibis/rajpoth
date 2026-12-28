@@ -1,0 +1,206 @@
+[
+  {
+    "id": "khulna_delivery_1",
+    "region": "khulna",
+    "category": "delivery",
+    "title": "Rupsha Jute Parcel",
+    "titleBn": "রূপসা পাট পার্সেল",
+    "description": "Pick up the jute sample crate at Shib Bari More and deliver it to Rupsha Launch Ghat before time runs out.",
+    "descriptionBn": "শিববাড়ি মোড় থেকে পাটের নমুনা বক্স নিয়ে সময় শেষ হওয়ার আগে রূপসা লঞ্চ ঘাটে পৌঁছে দিন।",
+    "start": { "x": -35, "z": -25 },
+    "checkpoints": [
+      { "x": 185, "z": 85 }
+    ],
+    "timeLimit": 95,
+    "reward": 1800,
+    "wantedOnComplete": 0,
+    "vehicleHint": "cng"
+  },
+  {
+    "id": "khulna_driving_1",
+    "region": "khulna",
+    "category": "driving",
+    "title": "Dakbangla Commuter Run",
+    "titleBn": "ডাকবাংলা যাত্রী পরিবহন",
+    "description": "Drive a passenger route through Dakbangla Market, KDA Avenue, and Khalishpur Gate.",
+    "descriptionBn": "ডাকবাংলা বাজার, কেডিএ এভিনিউ ও খালিশপুর গেট হয়ে যাত্রী পৌঁছে দিন।",
+    "start": { "x": 65, "z": -35 },
+    "checkpoints": [
+      { "x": -20, "z": 55 },
+      { "x": -165, "z": -165 }
+    ],
+    "timeLimit": 120,
+    "reward": 2400,
+    "wantedOnComplete": 0,
+    "vehicleHint": "easy_bike"
+  },
+  {
+    "id": "khulna_race_1",
+    "region": "khulna",
+    "category": "racing",
+    "title": "Bhairab Midnight Sprint",
+    "titleBn": "ভৈরব মিডনাইট স্প্রিন্ট",
+    "description": "Hit every street checkpoint around Khulna's outer avenue in under 100 seconds.",
+    "descriptionBn": "১০০ সেকেন্ডের মধ্যে খুলনার আউটার এভিনিউয়ের সব চেকপয়েন্ট অতিক্রম করুন।",
+    "start": { "x": 15, "z": 25 },
+    "checkpoints": [
+      { "x": 130, "z": -70 },
+      { "x": 20, "z": -160 },
+      { "x": -130, "z": -65 },
+      { "x": 15, "z": 25 }
+    ],
+    "timeLimit": 100,
+    "reward": 3500,
+    "wantedOnComplete": 1,
+    "vehicleHint": "motorcycle"
+  },
+  {
+    "id": "khulna_rescue_1",
+    "region": "khulna",
+    "category": "rescue",
+    "title": "Riverbank Flood Rescue",
+    "titleBn": "নদীতীরের বন্যা উদ্ধার",
+    "description": "Rush to Rupsha Ghat, pick up the stranded medic, and bring them to Shib Bari Clinic.",
+    "descriptionBn": "দ্রুত রূপসা ঘাটে গিয়ে আটকে পড়া চিকিৎসককে তুলে শিববাড়ি ক্লিনিকে নিয়ে আসুন।",
+    "start": { "x": -10, "z": -10 },
+    "checkpoints": [
+      { "x": 190, "z": 90 },
+      { "x": -48, "z": -20 }
+    ],
+    "timeLimit": 110,
+    "reward": 3000,
+    "wantedOnComplete": 0,
+    "vehicleHint": "pickup"
+  },
+  {
+    "id": "khulna_gang_1",
+    "region": "khulna",
+    "category": "gang",
+    "title": "Syndicate at Khalishpur Mill",
+    "titleBn": "খালিশপুর মিলের সিন্ডিকেট",
+    "description": "Confront the toll extortionists at Khalishpur Jute Mill and secure the ledger.",
+    "descriptionBn": "খালিশপুর জুট মিলে চাঁদাবাজদের মোকাবিলা করে হিসাবের খাতা উদ্ধার করুন।",
+    "start": { "x": -80, "z": -90 },
+    "checkpoints": [
+      { "x": -175, "z": -185 }
+    ],
+    "enemies": [
+      { "x": -165, "z": -175 },
+      { "x": -182, "z": -190 },
+      { "x": -170, "z": -198 }
+    ],
+    "timeLimit": 160,
+    "reward": 5500,
+    "wantedOnComplete": 2,
+    "vehicleHint": "sedan"
+  },
+  {
+    "id": "dhaka_delivery_1",
+    "region": "dhaka",
+    "category": "delivery",
+    "title": "Sadarghat Express",
+    "titleBn": "সদরঘাট এক্সপ্রেস",
+    "description": "Deliver urgent textile documents from Motijheel to Sadarghat Terminal.",
+    "descriptionBn": "মতিঝিল থেকে জরুরি নথি সদরঘাট টার্মিনালে পৌঁছে দিন।",
+    "start": { "x": 95, "z": -25 },
+    "checkpoints": [
+      { "x": -180, "z": 135 }
+    ],
+    "timeLimit": 110,
+    "reward": 4000,
+    "wantedOnComplete": 0,
+    "vehicleHint": "motorcycle"
+  },
+  {
+    "id": "chattogram_gang_1",
+    "region": "chattogram",
+    "category": "gang",
+    "title": "Port Container Sweep",
+    "titleBn": "বন্দর কন্টেইনার অভিযান",
+    "description": "Clear smugglers from Karnaphuli Port Quay and recover the manifest.",
+    "descriptionBn": "কর্ণফুলী বন্দর ঘাট থেকে চোরাকারবারিদের হটিয়ে ম্যানিফেস্ট উদ্ধার করুন।",
+    "start": { "x": 60, "z": 45 },
+    "checkpoints": [
+      { "x": 175, "z": 105 }
+    ],
+    "enemies": [
+      { "x": 165, "z": 95 },
+      { "x": 180, "z": 112 }
+    ],
+    "timeLimit": 150,
+    "reward": 6200,
+    "wantedOnComplete": 2,
+    "vehicleHint": "pickup"
+  },
+  {
+    "id": "sylhet_rescue_1",
+    "region": "sylhet",
+    "category": "rescue",
+    "title": "Surma Bridge Evacuation",
+    "titleBn": "সুরমা ব্রিজ উদ্ধার",
+    "description": "Pick up stranded tea workers near Malnicherra and reach Zindabazar safely.",
+    "descriptionBn": "মালনিছড়ার কাছ থেকে আটকে পড়া শ্রমিকদের তুলে নিরাপদে জিন্দাবাজারে পৌঁছান।",
+    "start": { "x": -50, "z": -50 },
+    "checkpoints": [
+      { "x": -150, "z": -140 },
+      { "x": 20, "z": -35 }
+    ],
+    "timeLimit": 130,
+    "reward": 3800,
+    "wantedOnComplete": 0,
+    "vehicleHint": "pickup"
+  },
+  {
+    "id": "barishal_driving_1",
+    "region": "barishal",
+    "category": "driving",
+    "title": "Kirtankhola Ghat Shuttle",
+    "titleBn": "কীর্তনখোলা ঘাট শাটল",
+    "description": "Transport passengers between Bells Park and Barishal River Port.",
+    "descriptionBn": "বেলস পার্ক থেকে বরিশাল নদীবন্দরে যাত্রী পৌঁছে দিন।",
+    "start": { "x": 80, "z": -100 },
+    "checkpoints": [
+      { "x": 170, "z": 55 }
+    ],
+    "timeLimit": 95,
+    "reward": 2600,
+    "wantedOnComplete": 0,
+    "vehicleHint": "cng"
+  },
+  {
+    "id": "mymensingh_race_1",
+    "region": "mymensingh",
+    "category": "racing",
+    "title": "Brahmaputra Circuit",
+    "titleBn": "ব্রহ্মপুত্র সার্কিট",
+    "description": "Race past Shashi Lodge and Zainul Park before the timer expires.",
+    "descriptionBn": "সময় শেষ হওয়ার আগে শশী লজ ও জয়নুল পার্ক ঘুরে রেস শেষ করুন।",
+    "start": { "x": 0, "z": 0 },
+    "checkpoints": [
+      { "x": -45, "z": -60 },
+      { "x": 130, "z": -110 },
+      { "x": 25, "z": 20 }
+    ],
+    "timeLimit": 100,
+    "reward": 3600,
+    "wantedOnComplete": 1,
+    "vehicleHint": "sedan"
+  },
+  {
+    "id": "rangpur_delivery_1",
+    "region": "rangpur",
+    "category": "delivery",
+    "title": "Tajhat Heritage Crate",
+    "titleBn": "তাজহাট ঐতিহ্যবাহী পার্সেল",
+    "description": "Deliver museum restoration supplies from Jahaj Company More to Tajhat Palace.",
+    "descriptionBn": "জাহাজ কোম্পানি মোড় থেকে তাজহাট জমিদার বাড়িতে সংরক্ষণ সামগ্রী পৌঁছে দিন।",
+    "start": { "x": -10, "z": -15 },
+    "checkpoints": [
+      { "x": 125, "z": 105 }
+    ],
+    "timeLimit": 95,
+    "reward": 2900,
+    "wantedOnComplete": 0,
+    "vehicleHint": "truck"
+  }
+]

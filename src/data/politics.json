@@ -1,0 +1,55 @@
+{
+  "government": {
+    "name": "Interim Civic Council (Fictional)",
+    "nameBn": "অন্তর্বর্তী নাগরিক পরিষদ (কাল্পনিক)",
+    "parliamentLocation": { "region": "dhaka", "x": -95, "z": -140, "name": "National Parliament Complex", "nameBn": "জাতীয় সংসদ ভবন" }
+  },
+  "parties": [
+    {
+      "id": "shonar_dal",
+      "name": "Shonar Desh Party (Ruling)",
+      "nameBn": "সোনার দেশ দল (ক্ষমতাসীন)",
+      "leader": "Tariqul Alam (Fictional)",
+      "leaderBn": "তারিকুল আলম",
+      "slogan": "Bridges, Growth, Stability",
+      "sloganBn": "সেতু, উন্নয়ন, স্থিতিশীলতা",
+      "flagPrimary": "#047857",
+      "flagSecondary": "#facc15",
+      "rallyPoint": { "region": "dhaka", "x": 15, "z": -85 }
+    },
+    {
+      "id": "nagorik_front",
+      "name": "Jatiya Nagorik Front (Opposition)",
+      "nameBn": "জাতীয় নাগরিক ফ্রন্ট (বিরোধী দল)",
+      "leader": "Farhana Karim (Fictional)",
+      "leaderBn": "ফারহানা করিম",
+      "slogan": "Fair Streets, Honest Work",
+      "sloganBn": "ন্যায়সঙ্গত রাস্তা, সৎ কর্মসংস্থান",
+      "flagPrimary": "#dc2626",
+      "flagSecondary": "#ffffff",
+      "rallyPoint": { "region": "khulna", "x": -40, "z": -30 }
+    }
+  ],
+  "missions": [
+    {
+      "id": "pol_rally_escort",
+      "title": "Peaceful Rally Permit Run",
+      "titleBn": "শান্তিপূর্ণ সমাবেশের অনুমতিপত্র",
+      "region": "khulna",
+      "description": "Deliver the civic permit from Dak Bangla to the Nagorik Front rally at Shibbari Mor.",
+      "descriptionBn": "ডাকবাংলা থেকে শিববাড়ি মোড়ের সমাবেশে অনুমতিপত্র পৌঁছে দিন।",
+      "reward": 3200,
+      "xp": 150
+    },
+    {
+      "id": "pol_parliament_brief",
+      "title": "Parliament Press Briefing",
+      "titleBn": "সংসদ ভবন প্রেস ব্রিফিং",
+      "region": "dhaka",
+      "description": "Bring press packets to the National Parliament Complex in Dhaka before the vote.",
+      "descriptionBn": "ভোটের আগে ঢাকার জাতীয় সংসদ ভবনে প্রেস প্যাকেট পৌঁছে দিন।",
+      "reward": 4800,
+      "xp": 220
+    }
+  ]
+}

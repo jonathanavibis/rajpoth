@@ -1,0 +1,62 @@
+[
+  {
+    "id": "food_delivery",
+    "name": "Food Delivery Rider",
+    "nameBn": "ফুড ডেলিভারি রাইডার",
+    "pay": 420,
+    "xp": 45,
+    "vehicleHint": "motorcycle",
+    "description": "Pick up hot biryani & cha orders and deliver quickly across the city.",
+    "descriptionBn": "গরম বিরিয়ানি ও চায়ের অর্ডার দ্রুত শহরের বিভিন্ন প্রান্তে পৌঁছে দিন।"
+  },
+  {
+    "id": "courier",
+    "name": "Express Courier",
+    "nameBn": "এক্সপ্রেস কুরিয়ার",
+    "pay": 520,
+    "xp": 55,
+    "vehicleHint": "motorcycle",
+    "description": "Transport documents and small parcels between markets and offices.",
+    "descriptionBn": "বাজার ও অফিসের মধ্যে জরুরি ডকুমেন্ট ও পার্সেল পৌঁছে দিন।"
+  },
+  {
+    "id": "cng_driver",
+    "name": "CNG Auto Driver",
+    "nameBn": "সিএনজি অটো চালক",
+    "pay": 650,
+    "xp": 65,
+    "vehicleHint": "cng",
+    "description": "Pick up commuters at bus stands and drop them at city junctions.",
+    "descriptionBn": "বাস স্ট্যান্ড থেকে যাত্রী তুলে শহরের গুরুত্বপূর্ণ মোড়ে পৌঁছে দিন।"
+  },
+  {
+    "id": "rickshaw_puller",
+    "name": "Rickshaw Puller",
+    "nameBn": "রিকশা চালক",
+    "pay": 340,
+    "xp": 40,
+    "vehicleHint": "rickshaw",
+    "description": "Navigate tight alleys (goli) for short neighborhood fares.",
+    "descriptionBn": "সরু গলিপথে স্বল্প দূরত্বের যাত্রী পরিবহন করে আয় করুন।"
+  },
+  {
+    "id": "bus_driver",
+    "name": "Local Bus Driver",
+    "nameBn": "লোকাল বাস চালক",
+    "pay": 920,
+    "xp": 90,
+    "vehicleHint": "bus",
+    "description": "Run the main avenue route stopping at major city terminals.",
+    "descriptionBn": "প্রধান সড়ক ধরে বড় টার্মিনালগুলোতে যাত্রী নামিয়ে ও তুলে আয় করুন।"
+  },
+  {
+    "id": "street_food",
+    "name": "Street Food Seller",
+    "nameBn": "স্ট্রিট ফুড বিক্রেতা",
+    "pay": 480,
+    "xp": 50,
+    "vehicleHint": "none",
+    "description": "Serve fuchka, chotpoti, and singara at busy tea stalls and parks.",
+    "descriptionBn": "ব্যস্ত চায়ের দোকান ও পার্কে ফুচকা, চটপটি ও সিঙ্গারা বিক্রি করুন।"
+  }
+]

@@ -1,0 +1,71 @@
+[
+  {
+    "id": "inan",
+    "defaultName": "Inan",
+    "nameBn": "ইনান",
+    "role": "Street Tactician",
+    "roleBn": "স্ট্রিট কৌশলী",
+    "story": "Raised near Rupsha Ghat in Khulna, Inan knows every shortcut through the jute mill alleys and river docks.",
+    "storyBn": "খুলনার রূপসা ঘাটের কাছে বেড়ে ওঠা ইনান পাটকলের গলি আর নদীঘাটের প্রতিটি শর্টকাট চেনে।",
+    "shirtColor": "#1d4ed8",
+    "pantsColor": "#1e293b",
+    "skinColor": "#c68652",
+    "hairColor": "#141414",
+    "stats": {
+      "maxHealth": 110,
+      "maxStamina": 115,
+      "moveSpeed": 6.4,
+      "sprintSpeed": 10.6,
+      "swimSpeed": 4.8,
+      "drivingSkill": 1.08,
+      "weaponAccuracy": 1.05
+    },
+    "startingCash": 4500
+  },
+  {
+    "id": "jonathan",
+    "defaultName": "Jonathan",
+    "nameBn": "জোনাথন",
+    "role": "Wheelman & Mechanic",
+    "roleBn": "চালক ও মেকানিক",
+    "story": "A former highway truck tuner from Chattogram who can coax extra speed out of any battered CNG or pickup.",
+    "storyBn": "চট্টগ্রামের প্রাক্তন হাইওয়ে ট্রাক টিউনার, যেকোনো পুরনো সিএনজি বা পিকআপ থেকেও বাড়তি গতি বের করতে পারে।",
+    "shirtColor": "#b91c1c",
+    "pantsColor": "#27272a",
+    "skinColor": "#d19563",
+    "hairColor": "#1f1b18",
+    "stats": {
+      "maxHealth": 120,
+      "maxStamina": 100,
+      "moveSpeed": 6.0,
+      "sprintSpeed": 10.0,
+      "swimSpeed": 4.2,
+      "drivingSkill": 1.22,
+      "weaponAccuracy": 0.96
+    },
+    "startingCash": 5000
+  },
+  {
+    "id": "rafi",
+    "defaultName": "Rafi",
+    "nameBn": "রাফি",
+    "role": "Sharpshooter",
+    "roleBn": "শার্পশুটার",
+    "story": "Sharp-eyed courier from Old Dhaka who handles tight alleyways, rooftop chases, and high-stakes deliveries.",
+    "storyBn": "পুরান ঢাকার তীক্ষ্ণদৃষ্টির কুরিয়ার, যে সরু গলি, ছাদের ধাওয়া আর ঝুঁকিপূর্ণ ডেলিভারিতে পারদর্শী।",
+    "shirtColor": "#0f766e",
+    "pantsColor": "#1c1917",
+    "skinColor": "#b57445",
+    "hairColor": "#111111",
+    "stats": {
+      "maxHealth": 100,
+      "maxStamina": 125,
+      "moveSpeed": 6.8,
+      "sprintSpeed": 11.2,
+      "swimSpeed": 4.5,
+      "drivingSkill": 1.0,
+      "weaponAccuracy": 1.2
+    },
+    "startingCash": 4000
+  }
+]
